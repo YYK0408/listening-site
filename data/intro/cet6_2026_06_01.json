@@ -1,0 +1,34 @@
+{
+  "sentences": [
+    {
+      "start": 0.0,
+      "end": 5.52,
+      "en": "College English Test, Band Six. Part II Listening Comprehension.",
+      "cn": "大学英语六级考试。第二部分 听力理解。"
+    },
+    {
+      "start": 6.14,
+      "end": 19.14,
+      "en": "Section A. Directions. In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions.",
+      "cn": "A 节。说明：在这一部分，你将听到两段长对话。每段对话结束后，你会听到四个问题。"
+    },
+    {
+      "start": 19.14,
+      "end": 33.31,
+      "en": "Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D).",
+      "cn": "对话和问题都只读一遍。听完问题后，你需要从 A)、B)、C)、D) 四个选项中选出最佳答案。"
+    },
+    {
+      "start": 33.31,
+      "end": 34.93,
+      "en": "Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+      "cn": "然后，在答题卡 1 上把对应的字母用单线划出。"
+    },
+    {
+      "start": 36.07,
+      "end": 38.04,
+      "en": "Conversation 1.",
+      "cn": "长对话 1。"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>听力精听 - 精听练习</title>
+  <meta name="theme-color" content="#fff6f9">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">听</span>
+      <span class="full">精听练习</span>
+    </a>
+    <nav class="crumbs" id="crumbs"></nav>
+    <div class="topbar-spacer"></div>
+    <a class="topbar-link" href="listening.html">练听力</a>
+  </header>
+
+  <main class="container" id="main">
+    <div class="player-layout">
+      <aside class="card settings">
+        <label class="setting">
+          <span>显示原文</span>
+          <span class="switch"><input type="checkbox" id="toggle-en" aria-label="显示原文" checked><span></span></span>
+        </label>
+        <label class="setting">
+          <span>显示译文</span>
+          <span class="switch"><input type="checkbox" id="toggle-cn" aria-label="显示译文"><span></span></span>
+        </label>
+        <label class="setting">
+          <span>循环当前句</span>
+          <span class="switch"><input type="checkbox" id="toggle-repeat" aria-label="循环当前句"><span></span></span>
+        </label>
+        <div class="setting">
+          <span>字体大小</span>
+          <select class="select" id="select-font" aria-label="字体大小">
+            <option value="3.5rem">超大</option>
+            <option value="2.5rem">大</option>
+            <option value="1.75rem" selected>中</option>
+            <option value="1rem">小</option>
+          </select>
+        </div>
+        <label class="setting">
+          <span>听写模式</span>
+          <span class="switch"><input type="checkbox" id="toggle-dictation" aria-label="听写模式"><span></span></span>
+        </label>
+        <label class="setting">
+          <span>自动下一句</span>
+          <span class="switch"><input type="checkbox" id="toggle-autonext" aria-label="自动下一句"><span></span></span>
+        </label>
+        <div class="setting">
+          <span>快捷键</span>
+          <button type="button" class="link-btn" id="show-shortcuts">查看</button>
+        </div>
+      </aside>
+
+      <section class="player-main">
+        <div class="player-title-mobile" id="mobile-title"></div>
+        <h1 class="sr-only" id="article-heading">听力精听</h1>
+
+        <div class="card player-card">
+          <div class="captions" id="captions">
+            <div class="empty-state">正在加载字幕…</div>
+          </div>
+          <div class="dictation-panel">
+            <textarea id="dictation-input" aria-label="听写输入" placeholder="听清这一句后，在这里写下你听到的内容…" autocomplete="off" spellcheck="false"></textarea>
+            <div class="dictation-actions">
+              <button class="btn btn-primary" id="check-dictation">检查</button>
+              <button class="btn" id="reveal-dictation">显示答案</button>
+              <button class="btn" id="replay-dictation">重播本句</button>
+              <span class="dictation-result" id="dictation-result" aria-live="polite"></span>
+            </div>
+            <div class="dictation-answer" id="dictation-answer"></div>
+          </div>
+          <div class="player-bar">
+            <div class="control-row">
+              <button class="control-btn" id="prev" title="上一句（←）" aria-label="上一句">←</button>
+              <button class="control-btn play" id="play" title="播放 / 暂停（空格）" aria-label="播放">▶</button>
+              <button class="control-btn" id="next" title="下一句（→）" aria-label="下一句">→</button>
+              <span class="speed-badge" id="speed-badge" title="按 Tab 切换速度" aria-live="polite">x1</span>
+              <span class="control-hint">空格播放 / 暂停 · Tab 倍速 · Ctrl 循环</span>
+              <span class="sentence-counter">第 <b id="cur-index">1</b> 句 / 共 <b id="total-count">0</b> 句</span>
+            </div>
+            <div class="progress-row">
+              <span id="current-time">00:00</span>
+              <div class="progress" id="progress" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <span id="duration">00:00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <div class="shortcut-modal" id="shortcut-modal" role="dialog" aria-modal="true" aria-labelledby="shortcut-title">
+    <div class="shortcut-box">
+      <button class="shortcut-close" id="shortcut-close" aria-label="关闭">&times;</button>
+      <h3 id="shortcut-title">快捷键</h3>
+      <div class="shortcut-grid">
+        <div><b>Space</b>播放 / 暂停</div>
+        <div><b>Shift</b>重播当前句</div>
+        <div><b>← / →</b>上一句 / 下一句</div>
+        <div><b>↑ / ↓</b>显示原文 / 译文</div>
+        <div><b>Tab</b>循环切换速度</div>
+        <div><b>Ctrl</b>循环当前句</div>
+        <div><b>A</b>自动下一句</div>
+        <div><b>Ctrl + D</b>听写模式</div>
+        <div><b>X L M S</b>字体大小</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">精听练习 · 本站为个人学习项目，音频与文字素材版权归原作者所有</div>
+  </footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>
